@@ -66,7 +66,7 @@ private func desired(
 
 @Test func savedNameNeverContainsThePID() {
     func row(_ source: AudioSource?) -> Row {
-        Row(id: "row", key: editor, name: "Editor (1001)", source: source, route: .off, degraded: false)
+        Row(id: "row", key: editor, name: "Editor (1001)", source: source, route: .off, degraded: false, isRunning: true)
     }
     #expect(nameToSave(for: row(source(1)), savedName: "Old") == "Editor")
     #expect(nameToSave(for: row(source(1, detailLabel: "Demo")), savedName: nil) == "Editor — Demo")

@@ -97,3 +97,13 @@ private func rowsWithSavedOff(_ sources: [AudioSource]) -> [Row] {
 @Test func nothingToShowGivesNoRows() {
     #expect(visibleRows(sources: [], saved: [:], savedNames: [:], availableOutputUIDs: []).isEmpty)
 }
+
+@Test func aSavedRouteIsRunningOnlyWhileItsProgramIs() {
+    let key = SourceKey(ownerBundleID: "editor", detail: nil)
+    let silent = AudioSource(
+        id: 1, pid: 1, key: key, ownerName: "Editor", ownerBundleURL: nil, detailLabel: nil, isPlaying: false)
+    let running = visibleRows(sources: [silent], saved: [key: .off], savedNames: [:], availableOutputUIDs: [])
+    let closed = visibleRows(sources: [], saved: [key: .off], savedNames: [:], availableOutputUIDs: [])
+    #expect(running.map(\.isRunning) == [true])
+    #expect(closed.map(\.isRunning) == [false])
+}

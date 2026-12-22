@@ -5,39 +5,91 @@ import SSSCore
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// The content of the menu bar window.
+/// The content of the menu bar window: the programs that are running now.
 struct SourceListView: View {
+    @ObservedObject var engine: RoutingEngine
+    @ObservedObject var outputs: OutputDevices
+    @Environment(\.openWindow) private var openWindow
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            SourceRows(
+                rows: engine.rows.filter(\.isRunning), empty: "Nothing is playing",
+                engine: engine, outputs: outputs)
+            Divider()
+            HStack {
+                Button {
+                    openWindow(id: settingsWindowID)
+                    NSApplication.shared.activate()
+                } label: {
+                    Image(systemName: "gearshape")
+                }
+                .help("Settings")
+                .accessibilityLabel("Settings")
+                Spacer()
+                Button("Quit") {
+                    engine.stopAll()
+                    NSApplication.shared.terminate(nil)
+                }
+            }
+        }
+        .padding(12)
+        .frame(width: 440)
+    }
+}
+
+let settingsWindowID = "settings"
+
+/// The settings window: saved routes of programs that are not running, the
+/// permission, the driver and launch at login.
+struct SettingsView: View {
     @ObservedObject var engine: RoutingEngine
     @ObservedObject var outputs: OutputDevices
     let installer: DriverInstaller
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            if engine.rows.isEmpty {
-                Text("Nothing is playing")
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity)
-            } else {
-                HeightCap(maximum: 400) {
-                    ScrollView {
-                        VStack(alignment: .leading, spacing: 8) {
-                            ForEach(engine.rows) { row in
-                                SourceRow(
-                                    row: row, error: engine.errors[row.key],
-                                    entries: routeEntries(
-                                        devices: outputs.devices.map { ($0.uid, $0.name) }, current: row.route),
-                                    select: { engine.setRoute($0, for: row) })
-                            }
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Saved routes")
+                .font(.headline)
+            SourceRows(
+                rows: engine.rows.filter { !$0.isRunning }, empty: "No saved routes for programs that are not running",
+                engine: engine, outputs: outputs)
+            Divider()
+            GeneralSettings(installer: installer)
+        }
+        .padding(16)
+        .frame(width: 472)
+    }
+}
+
+/// A list of sources with their destination pickers, or a note when it is empty.
+struct SourceRows: View {
+    let rows: [Row]
+    let empty: String
+    @ObservedObject var engine: RoutingEngine
+    @ObservedObject var outputs: OutputDevices
+
+    var body: some View {
+        if rows.isEmpty {
+            Text(empty)
+                .foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity)
+        } else {
+            HeightCap(maximum: 400) {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 8) {
+                        ForEach(rows) { row in
+                            SourceRow(
+                                row: row, error: engine.errors[row.key],
+                                entries: routeEntries(
+                                    devices: outputs.devices.map { ($0.uid, $0.name) }, current: row.route),
+                                select: { engine.setRoute($0, for: row) })
                         }
                     }
-                    .scrollBounceBehavior(.basedOnSize)
                 }
+                .scrollBounceBehavior(.basedOnSize)
             }
-            Divider()
-            FooterView(engine: engine, installer: installer)
         }
-        .padding(12)
-        .frame(width: 440)
     }
 }
 
@@ -114,8 +166,7 @@ struct SourceRow: View {
     }
 }
 
-private struct FooterView: View {
-    let engine: RoutingEngine
+private struct GeneralSettings: View {
     @ObservedObject var installer: DriverInstaller
 
     @State private var launchesAtLogin = false
@@ -129,16 +180,9 @@ private struct FooterView: View {
             DriverLine(
                 state: installer.state, action: installer.action, error: installer.errorMessage,
                 isBusy: installer.isBusy, perform: confirmAndPerform)
-            HStack {
-                Toggle("Launch at login", isOn: Binding(get: { launchesAtLogin }, set: setLaunchAtLogin))
-                    .toggleStyle(.checkbox)
-                    .help(loginError ?? (loginNeedsApproval ? "Approve in System Settings → Login Items" : ""))
-                Spacer()
-                Button("Quit") {
-                    engine.stopAll()
-                    NSApplication.shared.terminate(nil)
-                }
-            }
+            Toggle("Launch at login", isOn: Binding(get: { launchesAtLogin }, set: setLaunchAtLogin))
+                .toggleStyle(.checkbox)
+                .help(loginError ?? (loginNeedsApproval ? "Approve in System Settings → Login Items" : ""))
         }
         // The login item can also be changed in System Settings.
         .onAppear(perform: readLoginStatus)

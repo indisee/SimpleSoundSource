@@ -95,8 +95,9 @@ no garbage collection and no implicit reference counting.
 
 - Lives in the menu bar and has no Dock icon. Clicking the icon opens the source list.
 - **One row per sound source.** A source is a process that is currently outputting audio. Processes of the
-  same program are not merged. Sources with a saved route other than "as usual" stay listed while silent,
-  so the route can be cleared. Processes that output no audio are not listed.
+  same program are not merged. A running program with a saved route other than "as usual" stays listed while
+  silent, so the route can be cleared. Saved routes of programs that are not running are listed in the
+  settings window. Processes that output no audio are not listed.
 - **Row naming.** The name and icon come from the owning application: a browser's audio comes from a
   helper process, but the row reads "Google Chrome", not "Chrome Helper". When several rows share a name,
   an instance label is appended, as in "Editor — MyProject".
@@ -109,9 +110,11 @@ no garbage collection and no implicit reference counting.
   aggregate device; an I/O callback copies the tap to the destination device.
 - **Permission.** Capturing requires the system audio recording permission
   (`NSAudioCaptureUsageDescription`); macOS asks once. Without it macOS usually reports no error and the
-  captured audio is silent; a row shows "Permission needed" only when macOS refuses the tap. The footer
-  button "Audio capture permission…" opens the Settings pane.
-- **Footer.** Driver status with an install, update or remove button; launch at login; quit.
+  captured audio is silent; a row shows "Permission needed" only when macOS refuses the tap. The
+  button "Audio capture permission…" in the settings window opens the Settings pane.
+- **Footer.** A gear button that opens the settings window, and quit.
+- **Settings window.** Saved routes of programs that are not running; the permission button; driver status
+  with an install, update or remove button; launch at login.
 
 ### Routes
 

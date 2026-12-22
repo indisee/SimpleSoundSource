@@ -10,6 +10,8 @@ public struct Row: Identifiable, Equatable {
     public let route: Route
     /// The route cannot be applied because its destination is not available.
     public let degraded: Bool
+    /// False for a saved route whose program is not running.
+    public let isRunning: Bool
 }
 
 /// Playing sources, plus one row for every saved route that none of them uses,
@@ -29,10 +31,14 @@ public func visibleRows(
         live.append((source, saved[source.key] ?? .normal))
     }
 
+    // A program with a saved route can be running without playing anything.
+    let runningKeys = Set(sources.map(\.key))
+
     func row(id: String, key: SourceKey, name: String, source: AudioSource?, route: Route) -> Row {
         Row(
             id: id, key: key, name: name, source: source, route: route,
-            degraded: tapPlan(for: route, availableOutputUIDs: availableOutputUIDs).degraded
+            degraded: tapPlan(for: route, availableOutputUIDs: availableOutputUIDs).degraded,
+            isRunning: runningKeys.contains(key)
         )
     }
 

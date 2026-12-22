@@ -41,8 +41,8 @@ SIGN_IDENTITY="<certificate name>" scripts/build-app.sh
 
 ## Install the driver
 
-The virtual device comes from a driver that is installed once. Click the menu bar icon, then **Install**
-next to "Driver: not installed" at the bottom of the window. macOS asks for an administrator password, and
+The virtual device comes from a driver that is installed once. Click the menu bar icon, open the settings with the gear button,
+then click **Install** next to "Driver: not installed". macOS asks for an administrator password, and
 audio in all apps is interrupted for a moment. The driver is copied to `/Library/Audio/Plug-Ins/HAL/`.
 
 "Muted" and real output devices work without the driver. The "SimpleSoundSource" destination needs it.
@@ -64,8 +64,9 @@ the normal output.
 
 With "System output" the app does not touch the program's audio at all.
 
-A route is remembered and applied again when the program or the app starts. A program with a saved route
-stays in the list while it is silent, so the route can be changed back. Several instances of a program are
+A route is remembered and applied again when the program or the app starts. A running program with a saved route
+stays in the list while it is silent, so the route can be changed back. Saved routes of programs that are
+not running are listed in the settings window, opened with the gear button. Several instances of a program are
 listed separately; instances that cannot be told apart by anything but their process ID share one saved
 route. When the app quits, every program returns to normal output.
 
@@ -75,7 +76,7 @@ A warning sign in a row means that the route is not applied. Point at the sign t
   disconnected or the driver is not installed. The tooltip does not say which of the two.
 - "Could not route this source": setting up the route failed.
 
-**Launch at login** at the bottom of the window starts the app with the system.
+**Launch at login** in the settings window starts the app with the system.
 
 ### Recording
 
@@ -87,7 +88,7 @@ input (microphone) in the recording software, for example in QuickTime Player's 
 - **System audio recording.** The app needs it to capture a program's audio; macOS asks the first time.
   If it is missing, macOS usually reports no error and the captured audio is silent. When macOS does refuse
   the capture, the row shows "Permission needed" with an **Open Settings** button. That button and **Audio
-  capture permission…** at the bottom of the window open System Settings → Privacy & Security → Screen &
+  capture permission…** in the settings window open System Settings → Privacy & Security → Screen &
   System Audio Recording, where the permission can be granted.
 - **Microphone.** The recording software, not this app, may ask for microphone access to read the
   "SimpleSoundSource" input.

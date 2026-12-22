@@ -9,9 +9,15 @@ struct SimpleSoundSourceApp: App {
 
     var body: some Scene {
         MenuBarExtra("SimpleSoundSource", systemImage: "speaker.wave.2") {
-            SourceListView(engine: delegate.engine, outputs: delegate.outputs, installer: delegate.installer)
+            SourceListView(engine: delegate.engine, outputs: delegate.outputs)
         }
         .menuBarExtraStyle(.window)
+
+        Window("SimpleSoundSource Settings", id: settingsWindowID) {
+            SettingsView(engine: delegate.engine, outputs: delegate.outputs, installer: delegate.installer)
+        }
+        .windowResizability(.contentSize)
+        .defaultLaunchBehavior(.suppressed)
     }
 }
 
