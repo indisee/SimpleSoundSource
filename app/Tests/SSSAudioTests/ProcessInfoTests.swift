@@ -62,3 +62,12 @@ private func procargs(count: Int32, path: String, padding: Int, strings: [String
     #expect(identity(nil, "com.example.player", isOwner: true) == [nil, nil])
     #expect(identity(nil, "com.example.editor", project) == ["/p/MyProject", "MyProject"])
 }
+
+@Test func aProgramStartedFromAnotherOneIsStillItself() {
+    #expect(preferredOwner(own: "Editor", responsible: "Terminal") == "Editor")
+}
+
+@Test func aProcessOutsideAnyApplicationBelongsToTheResponsibleOne() {
+    #expect(preferredOwner(own: nil, responsible: "Browser") == "Browser")
+    #expect(preferredOwner(own: nil as String?, responsible: nil) == nil)
+}

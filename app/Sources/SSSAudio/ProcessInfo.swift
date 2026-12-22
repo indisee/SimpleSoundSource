@@ -97,19 +97,32 @@ private func enclosingApplication(pid: Int32) -> (bundleID: String, name: String
     return (bundleID, name, url)
 }
 
+/// The application the system holds responsible for a process, if it is another one.
+private func responsibleApplication(pid: Int32) -> (bundleID: String, name: String, url: URL)? {
+    guard let responsible = responsiblePIDFunction?(pid), responsible > 0, responsible != pid else { return nil }
+    return enclosingApplication(pid: responsible)
+}
+
 /// The application a process plays sound for.
 func owningApplication(pid: Int32) -> (bundleID: String, name: String, url: URL)? {
     owningApplication(pid: pid, processBundleID: nil)
 }
 
+/// Which application a process belongs to. Its own application bundle wins:
+/// a program started from another one (a terminal, a launcher, an editor) is
+/// still itself. Only a process outside any application bundle, such as a
+/// system helper or a command-line tool, belongs to the application
+/// responsible for it.
+func preferredOwner<Application>(own: Application?, responsible: @autoclosure () -> Application?) -> Application? {
+    own ?? responsible()
+}
+
 /// `processBundleID` names a process that has no application bundle.
 func owningApplication(pid: Int32, processBundleID: String?) -> (bundleID: String, name: String, url: URL)? {
-    if let responsible = responsiblePIDFunction?(pid), responsible > 0, responsible != pid,
-        let application = enclosingApplication(pid: responsible)
-    {
-        return application
-    }
-    if let application = enclosingApplication(pid: pid) {
+    let application = preferredOwner(
+        own: enclosingApplication(pid: pid),
+        responsible: responsibleApplication(pid: pid))
+    if let application {
         return application
     }
     let running = NSRunningApplication(processIdentifier: pid)
