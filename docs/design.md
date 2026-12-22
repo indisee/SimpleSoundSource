@@ -113,7 +113,7 @@ no garbage collection and no implicit reference counting.
   (`NSAudioCaptureUsageDescription`); macOS asks once. Without it macOS usually reports no error and the
   captured audio is silent; a row shows "Permission needed" only when macOS refuses the tap. The
   button "Audio capture permission…" in the settings window opens the Settings pane.
-- **Footer.** A gear button that opens the settings window, and quit.
+- **Footer.** A gear button on the right with a menu: Settings… and Quit.
 - **Settings window.** Saved routes of programs that are not running; the permission button; driver status
   with an install, update or remove button; launch at login.
 

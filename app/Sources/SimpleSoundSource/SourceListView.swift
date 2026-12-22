@@ -18,19 +18,27 @@ struct SourceListView: View {
                 engine: engine, outputs: outputs)
             Divider()
             HStack {
-                Button {
-                    openWindow(id: settingsWindowID)
-                    NSApplication.shared.activate()
+                Spacer()
+                Menu {
+                    Button("Settings…") {
+                        openWindow(id: settingsWindowID)
+                        NSApplication.shared.activate()
+                    }
+                    .keyboardShortcut(",", modifiers: .command)
+                    Divider()
+                    Button("Quit SimpleSoundSource") {
+                        engine.stopAll()
+                        NSApplication.shared.terminate(nil)
+                    }
+                    .keyboardShortcut("q", modifiers: .command)
                 } label: {
                     Image(systemName: "gearshape")
                 }
-                .help("Settings")
-                .accessibilityLabel("Settings")
-                Spacer()
-                Button("Quit") {
-                    engine.stopAll()
-                    NSApplication.shared.terminate(nil)
-                }
+                .menuStyle(.borderlessButton)
+                .menuIndicator(.hidden)
+                .fixedSize()
+                .help("Settings and quit")
+                .accessibilityLabel("Settings and quit")
             }
         }
         .padding(12)
