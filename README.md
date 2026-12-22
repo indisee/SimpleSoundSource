@@ -193,3 +193,7 @@ What has been verified so far, and what has not, is recorded in [docs/spikes.md]
 - Per-source volume.
 - Several virtual devices.
 - Recording a source to a file from the app itself.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
