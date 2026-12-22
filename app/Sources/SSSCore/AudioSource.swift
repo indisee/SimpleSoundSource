@@ -12,6 +12,9 @@ public struct AudioSource: Identifiable, Equatable, Sendable {
     public let ownerBundleURL: URL?
     /// Tells instances apart; nil when there is nothing better than the PID.
     public let detailLabel: String?
+    /// True when the label names what the instance has open (a project, a profile),
+    /// so it is always worth showing; false for the name of a helper process.
+    public let labelNamesInstance: Bool
     public let isPlaying: Bool
 
     public init(
@@ -21,6 +24,7 @@ public struct AudioSource: Identifiable, Equatable, Sendable {
         ownerName: String,
         ownerBundleURL: URL?,
         detailLabel: String?,
+        labelNamesInstance: Bool = false,
         isPlaying: Bool
     ) {
         self.id = id
@@ -29,6 +33,7 @@ public struct AudioSource: Identifiable, Equatable, Sendable {
         self.ownerName = ownerName
         self.ownerBundleURL = ownerBundleURL
         self.detailLabel = detailLabel
+        self.labelNamesInstance = labelNamesInstance
         self.isPlaying = isPlaying
     }
 }

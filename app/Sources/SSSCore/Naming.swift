@@ -1,15 +1,15 @@
-/// Display names by source id. Sources that share an application name get their
-/// instance label, or the PID when there is no label or the label is shared too.
+/// Display names by source id. A label that names the instance is always
+/// shown, as in "Editor — MyProject". Other sources that share an application
+/// name get their label, or the PID when there is no label or the result is
+/// shared too.
 public func displayNames(for sources: [AudioSource]) -> [UInt32: String] {
     let ownerCounts = occurrences(of: sources.map(\.ownerName))
     let firstPass = sources.map { source -> (source: AudioSource, name: String) in
-        guard ownerCounts[source.ownerName, default: 0] > 1 else {
-            return (source, source.ownerName)
-        }
-        if let label = source.detailLabel {
+        let shared = ownerCounts[source.ownerName, default: 0] > 1
+        if let label = source.detailLabel, shared || source.labelNamesInstance {
             return (source, "\(source.ownerName) — \(label)")
         }
-        return (source, "\(source.ownerName) (\(source.pid))")
+        return (source, shared ? "\(source.ownerName) (\(source.pid))" : source.ownerName)
     }
     let nameCounts = occurrences(of: firstPass.map(\.name))
     return Dictionary(

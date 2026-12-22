@@ -28,3 +28,10 @@ import Testing
 @Test func noSourcesGiveNoNames() {
     #expect(displayNames(for: []).isEmpty)
 }
+
+@Test func aSingleInstanceKeepsItsLabel() {
+    let a = AudioSource(
+        id: 1, pid: 7, key: SourceKey(ownerBundleID: "editor", detail: "/p/MyProject"), ownerName: "Editor",
+        ownerBundleURL: nil, detailLabel: "MyProject", labelNamesInstance: true, isPlaying: true)
+    #expect(displayNames(for: [a])[a.id] == "Editor — MyProject")
+}

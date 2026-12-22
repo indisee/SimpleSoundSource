@@ -14,6 +14,7 @@ import SSSCore
         let ownerName: String
         let ownerBundleURL: URL
         let detailLabel: String?
+        let labelNamesInstance: Bool
     }
 
     private var processes: [AudioObjectID: Process] = [:]
@@ -70,7 +71,7 @@ import SSSCore
             result.append(AudioSource(
                 id: id, pid: pid, key: process.key, ownerName: process.ownerName,
                 ownerBundleURL: process.ownerBundleURL, detailLabel: process.detailLabel,
-                isPlaying: running != 0
+                labelNamesInstance: process.labelNamesInstance, isPlaying: running != 0
             ))
         }
         if result != sources {
@@ -114,7 +115,8 @@ import SSSCore
         )
         return Process(
             pid: pid, key: SourceKey(ownerBundleID: owner.bundleID, detail: identity.detail),
-            ownerName: owner.name, ownerBundleURL: owner.url, detailLabel: identity.label
+            ownerName: owner.name, ownerBundleURL: owner.url, detailLabel: identity.label,
+            labelNamesInstance: identity.namesInstance
         )
     }
 }

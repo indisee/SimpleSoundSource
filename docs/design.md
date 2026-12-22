@@ -99,8 +99,9 @@ no garbage collection and no implicit reference counting.
   silent, so the route can be cleared. Saved routes of programs that are not running are listed in the
   settings window. Processes that output no audio are not listed.
 - **Row naming.** The name and icon come from the owning application: a browser's audio comes from a
-  helper process, but the row reads "Google Chrome", not "Chrome Helper". When several rows share a name,
-  an instance label is appended, as in "Editor — MyProject".
+  helper process, but the row reads "Google Chrome", not "Chrome Helper". A label that names what the
+  instance has open (from a labeling rule) is always appended, as in "Editor — MyProject"; a helper
+  process's name is appended only when several rows share a name.
 - **Instance labels.** A label comes from the first of these that applies: a labeling rule for that
   program, the helper process's own name, the PID. A labeling rule maps a bundle identifier prefix to a
   command-line argument whose value identifies the instance (typically a project or document path; the

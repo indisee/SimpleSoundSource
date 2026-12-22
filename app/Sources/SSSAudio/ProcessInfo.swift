@@ -53,15 +53,15 @@ func instanceIdentity(
     isOwnerProcess: Bool,
     arguments: [String],
     rules: [InstanceLabelRule]
-) -> (detail: String?, label: String?) {
+) -> (detail: String?, label: String?, namesInstance: Bool) {
     let bundleID = processBundleID ?? ownerBundleID
     if let rule = instanceDetail(bundleID: bundleID, arguments: arguments, rules: rules) {
-        return (rule.value, rule.label)
+        return (rule.value, rule.label, true)
     }
     if let processBundleID {
-        return processBundleID == ownerBundleID ? (nil, nil) : (processBundleID, processName)
+        return processBundleID == ownerBundleID ? (nil, nil, false) : (processBundleID, processName, false)
     }
-    return isOwnerProcess ? (nil, nil) : (executableName, executableName)
+    return isOwnerProcess ? (nil, nil, false) : (executableName, executableName, false)
 }
 
 func executablePath(pid: Int32) -> String? {
